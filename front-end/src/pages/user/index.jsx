@@ -9,7 +9,7 @@ import AdminPanel from './components/AdminPanel'
 import EditarPerfilModal from './components/EditarPerfilModal'
 
 export default function UserIndex() {
-   const { auth } = useContext(AuthContext)
+   const { auth, setAuth } = useContext(AuthContext)
    const token = typeof auth === 'string' ? auth : auth?.token
 
    const [user, setUser] = useState(null)
@@ -83,6 +83,17 @@ export default function UserIndex() {
          ativo = false
       }
    }, [token])
+
+   useEffect(() => {
+      if (!carregandoUser && (erroUser || !user)) {
+         if (localStorage.getItem('@App:user_token')) {
+            localStorage.removeItem('@App:user_token')
+         }
+         if (auth) {
+            setAuth(null)
+         }
+      }
+   }, [carregandoUser, erroUser, user, auth, setAuth])
 
    const isAdmin = ['ADM', 'ADMIN'].includes(
       String(user?.role || '').toUpperCase(),
