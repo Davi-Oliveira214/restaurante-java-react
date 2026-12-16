@@ -15,15 +15,20 @@ export default function EditarPerfilModal({ user, token, onFechar, onSalvo }) {
          return
       }
 
+      const emailNormalizado = email.trim()
+      const emailAlterado =
+         emailNormalizado.toLowerCase() !==
+         (user?.email || '').trim().toLowerCase()
+
       try {
          setSalvando(true)
          setErro('')
          const resp = await api.put(
             '/usuario',
-            { nome: nome.trim(), email: email.trim() },
+            { nome: nome.trim(), email: emailNormalizado },
             { headers: { Authorization: `Bearer ${token}` } },
          )
-         onSalvo(resp.data)
+         onSalvo(resp.data, emailAlterado)
          onFechar()
       } catch (err) {
          setErro(

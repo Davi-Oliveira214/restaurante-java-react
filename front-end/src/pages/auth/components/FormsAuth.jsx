@@ -5,13 +5,16 @@ import {
    IconEyeOff,
 } from '@tabler/icons-react'
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink, useLocation, useNavigate } from 'react-router'
 import { api } from '../../../services/API'
 import { useContext } from 'react'
 import { AuthContext } from '../../../context/AuthContext'
 
 export function Login() {
-   const [mensagem, setMensagem] = useState({ msg: '', tipo: '' })
+   const location = useLocation()
+   const [mensagem, setMensagem] = useState(
+      () => location.state?.mensagem || { msg: '', tipo: '' },
+   )
    const [disabilitar, setDesabilitar] = useState(false)
    const navegate = useNavigate()
 
@@ -232,7 +235,9 @@ function MensagemAviso({ prop }) {
          role='alert'
          className='flex items-start gap-2.5 -mt-1 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10'
       >
-         <span className='text-vermelho-500/90 my-auto shrink-0'>
+         <span
+            className={`${tipo === 'ok' ? 'text-emerald-400' : 'text-vermelho-500/90'} my-auto shrink-0`}
+         >
             <Icone size={34} />
          </span>
          <p className='text-white/55 text-xs leading-relaxed my-auto'>{msg}</p>

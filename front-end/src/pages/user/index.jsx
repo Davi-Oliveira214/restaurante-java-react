@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { NavLink } from 'react-router'
+import { NavLink, useNavigate } from 'react-router'
 import { IconAlertCircle } from '@tabler/icons-react'
 import { api } from '../../services/API'
 import { AuthContext } from '../../context/AuthContext'
@@ -10,6 +10,7 @@ import EditarPerfilModal from './components/EditarPerfilModal'
 
 export default function UserIndex() {
    const { auth, setAuth } = useContext(AuthContext)
+   const navigate = useNavigate()
    const token = typeof auth === 'string' ? auth : auth?.token
 
    const [user, setUser] = useState(null)
@@ -161,7 +162,22 @@ export default function UserIndex() {
                user={user}
                token={token}
                onFechar={() => setEditarAberto(false)}
-               onSalvo={(atualizado) => setUser(atualizado)}
+               onSalvo={(atualizado, emailAlterado) => {
+                  if (emailAlterado) {
+                     localStorage.removeItem('@App:user_token')
+                     setAuth(null)
+                     navigate('/auth/login', {
+                        state: {
+                           mensagem: {
+                              msg: 'E-mail alterado com sucesso! Faça login novamente com o novo e-mail.',
+                              tipo: 'ok',
+                           },
+                        },
+                     })
+                     return
+                  }
+                  setUser(atualizado)
+               }}
             />
          )}
       </>
