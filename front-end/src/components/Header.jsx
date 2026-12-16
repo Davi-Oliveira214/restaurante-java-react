@@ -6,6 +6,7 @@ import {
    IconHome,
    IconLogout2,
    IconCalendarClock,
+   IconUserCircle,
 } from '@tabler/icons-react'
 import { AuthContext } from '../context/AuthContext'
 
@@ -22,6 +23,9 @@ const itensMenu = [
       texto: 'agenda',
       rota: '/agendamento',
       tipo: 'login',
+   },
+   {
+      Icone: IconUserCircle, texto: 'usuario', rota: '/user', tipo: 'login'
    },
    { Icone: IconUserCheck, texto: 'login', rota: '/auth/login', tipo: 'auth' },
    {
@@ -55,11 +59,10 @@ export default function Header() {
 
    return (
       <header
-         className={`z-80 h-screen md:static md:min-w-17.5 ${
-            menuAberto
-               ? 'w-screen bg-black/50 pointer-events-auto absolute'
-               : 'pointer-events-none'
-         }`}
+         className={`z-80 h-screen md:static md:min-w-17.5 ${menuAberto
+            ? 'w-screen bg-black/50 pointer-events-auto absolute'
+            : 'pointer-events-none'
+            }`}
          onClick={alternarMenu}
       >
          <div className={classeBurguer}>

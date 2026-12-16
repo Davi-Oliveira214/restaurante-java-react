@@ -4,6 +4,7 @@ import { HomePage } from '../pages/home/HomePage'
 import Auth from '../pages/auth/index'
 import { Cadastro, Login } from '../pages/auth/components/FormsAuth'
 import Agendamento from '../pages/scheduling'
+import User from '../pages/user'
 
 export const routers = createBrowserRouter([
    {
@@ -32,6 +33,10 @@ export const routers = createBrowserRouter([
             path: 'agendamento',
             element: <Agendamento />,
          },
+         {
+            path: 'user',
+            element: <User />
+         }
       ],
    },
 ])
